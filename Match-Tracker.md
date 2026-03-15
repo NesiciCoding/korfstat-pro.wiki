@@ -100,7 +100,21 @@ When the final whistle blows:
 
 Made a mistake? Press the **Undo** button to reverse the most recent recorded event (goal, shot, foul, etc.).
 
-> **Tip:** Use the Undo button quickly after a mistake. It only undoes the single last action.
+### Undo Last Action
+
+Made a mistake? Press the **Undo** button (or press `Z` on your keyboard) to reverse the most recent recorded event (goal, shot, foul, etc.). The system supports multiple levels of undo, allowing you to backtrack through several events if necessary.
+
+---
+
+## Keyboard Shortcuts
+
+For power users, KorfStat Pro features an advanced keyboard shortcut system to speed up data entry.
+
+- **Shortcut HUD**: Press **`?`** at any time to open the Shortcut Overlay, which shows a real-time list of available keys.
+- **Chorded Input**: Use `Shift + [Number]` to quickly log events for specific players.
+- **Sequence Buffering**: Type sequences like `G`, `1`, `Enter` to log a goal for player number 1.
+
+You can enable or disable specific shortcut modes in the [Settings](Settings) menu.
 
 ---
 

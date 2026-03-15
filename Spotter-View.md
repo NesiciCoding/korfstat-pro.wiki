@@ -19,6 +19,7 @@ In professional or semi-professional settings, it can be useful to have one pers
 
 The Spotter View provides:
 - A simplified interface to quickly log shots and events.
+- **Voice Spotting**: Hands-free event logging via voice commands.
 - Input is synced to the main Match Tracker in real time.
 
 ---
@@ -28,6 +29,16 @@ The Spotter View provides:
 1. Open the Spotter View on a tablet or second laptop.
 2. Use the on-screen buttons to record events as they happen.
 3. All logged events appear immediately in the Match Tracker and Statistics View.
+
+---
+
+## Voice Spotting
+
+The Spotter View features integrated voice control. This allows you to log goals, misses, and turnovers without touching the screen.
+
+- Click **"Start Voice Control"** to begin.
+- Use commands like "Home 5 Goal" or "Away 12 Miss".
+- See the [Voice Spotting](Voice-Spotting) page for a full list of commands.
 
 ---
 

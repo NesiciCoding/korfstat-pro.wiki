@@ -15,6 +15,7 @@
 - [Home Dashboard](Home-Dashboard)
 - [Match Setup](Match-Setup)
 - [Match Tracker](Match-Tracker)
+- [Tournament & Brackets](Tournament-and-Brackets)
 - [Jury & Table Official View](Jury-View)
 - [Statistics View](Statistics-View)
 - [Match History](Match-History)
@@ -26,18 +27,21 @@
 - [Stream Overlay](Stream-Overlay)
 - [Director Dashboard](Director-Dashboard)
 - [Shot Clock View](Shot-Clock-View)
-- [Spotter View](Spotter-View)
+- [Spotter View & Voice Spotting](Spotter-View)
+- [Social Media Graphics](Social-Media-Graphics)
 
 ### Planning & Management
 - [Strategy Planner (Whiteboard)](Strategy-Planner)
 - [Season Manager](Season-Manager)
 - [Club Manager](Club-Manager)
+- [Sponsor Management](Sponsor-Management)
 - [Match Analysis (AI)](Match-Analysis)
 
 ### Configuration & Integrations
 - [Settings](Settings)
 - [Bitfocus Companion Integration](Companion-Integration)
 - [Wear OS Watch Integration](Wear-OS-Integration)
+- [Developer Guide (Build & Updates)](Developer-Guide)
 
 ### Help & Troubleshooting
 - [Troubleshooting](Troubleshooting)
