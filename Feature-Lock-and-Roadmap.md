@@ -15,6 +15,7 @@ The following features are currently implemented and are critical to the operati
 - **Tournament Formats & Brackets**: Scalable tools for Leagues, Knockouts, and Group Stages, featuring visual generation and PDF bracket exports.
 - **Multi-language Support (Dutch/English)**: Full UI localization for the core Korfball demo-graphic (NL/BE), integrated throughout the application and automated tests.
 - **Global Navigation Framework**: Robust click-through traceability across all views, supported by a global 'Home' floater and persistent Settings/Shortcuts access. Verified 100% reachable.
+- **Customizable Home Dashboard Widgets**: Modular CSS grid-based dashboard allowing users to add, remove, and arrange widgets for core controls, active session monitoring, and quick-access view links. Features native Drag and Drop reordering, multi-size resizing (1x1 to 2x2), and adaptive content display. Full Light/Dark mode support and normalized localization. Persistent across sessions via local storage.
 
 ### Live Tracking & Officiating
 - **Match Tracker**: Real-time input of goals, fouls, substitutions, and timeouts.
@@ -66,12 +67,22 @@ The following features are currently implemented and are critical to the operati
 
 The following features have been drafted for future implementation, ordered by their potential **impact** and estimated **time to implement**.
 
+### High Impact, Low/Medium Time to Implement (The "Quick Wins")
+- **Match Setup Presets**: Pre-defined templates for common local tournament settings.
+  - **Drafted Research**: [Match Setup Presets](Match-Setup-Presets-Research.md)
+- **Halftime/Post-Match Social Highlights**: Automated "Top Performer" cards for social media.
+  - **Drafted Research**: [Social Highlights](Social-Highlights-Research.md)
+- **Interactive Tactical Playbook**: Saveable and animatable plays within the Strategy Planner.
+  - **Drafted Research**: [Tactical Playbook](Tactical-Playbook-Research.md)
+- **Physical Testing Module**: Integrated timers for standard fitness tests (Beep-test, sprints).
+  - **Drafted Research**: [Physical Testing](Physical-Testing-Research.md)
+
 ### High Impact, High Time to Implement (Future Big Features)
 These are game-changing features that require significant architectural work.
 
 1. **Cloud Sync / Multi-Device Database**
    - **Description**: Transition from purely local-network real-time sync to a cloud-backed system (e.g., Supabase/Firebase) where multiple users can log in from anywhere to view or manage the same club data.
-   - **Drafted Research**: [Cloud Sync Integration](cloud_sync_research.md)
+   - **Drafted Research**: [Cloud Sync Integration](Cloud-Sync-Research.md)
    - **Impact**: Very High (Enables remote analysts and persistent cross-device storage).
    - **Time**: Very High (Requires backend infra and auth).
 
@@ -83,9 +94,24 @@ These are game-changing features that require significant architectural work.
 
 3. **Advanced Player Profiles & Career Statistics**
    - **Description**: A dedicated section to see cumulative statistics across seasons, line graphs of shooting percentages, and personal bests.
-   - **Drafted Research**: [Player Profiles Integration](player_profiles_research.md)
+   - **Drafted Research**: [Player Profiles Integration](Player-Profiles-Research.md)
    - **Impact**: High (Engaging for players and deep analysis for coaches).
    - **Time**: High (Complex database queries and new UI charts).
 
-### High Impact, Low/Medium Time to Implement (The "Quick Wins")
-- **Match Setup Presets**: Pre-defined templates for common local tournament settings.
+4. **Ref-Watch - Advanced Referee Analysis**
+   - **Description**: Dedicated module for refereeing performance (Accuracy, Heatmaps, Consistency).
+   - **Drafted Research**: [Referee Analysis](Referee-Analysis-Research.md)
+   - **Impact**: High (Critical for league-level officiating improvement).
+   - **Time**: High (Requires complex data modeling and heatmapping).
+
+5. **Training Session & Drill Tracker**
+   - **Description**: Logging training attendance, drill percentages, and fitness tests for comprehensive athlete monitoring.
+   - **Drafted Research**: [Training & Drill Tracker](Training-Drill-Tracker-Research.md)
+   - **Impact**: High (Extends KorfStat Pro into training management).
+   - **Time**: High (Requires extensive database schema changes and UI).
+
+6. **Real-Time "Ghost" Team Simulation**
+   - **Description**: AI-driven "What-If" engine to simulate match outcomes based on current momentum and historic player performance.
+   - **Drafted Research**: [Ghost Team Simulation](Ghost-Sim-Research.md)
+   - **Impact**: Very High (Advanced coaching tool).
+   - **Time**: Very High (Advanced LLM and statistical modeling required).
