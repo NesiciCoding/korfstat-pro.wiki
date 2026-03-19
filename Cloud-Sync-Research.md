@@ -25,6 +25,12 @@ Enable users to access their club data, match history, and real-time statistics 
 ### 3. User Authentication
 - Implement Auth (Email, Google, etc.) to gate club data.
 - **Roles**: Owner (Club Admin), Editor (Coach/Official), Viewer (Fan/Scout).
+- **Private Setup**: User-specific or Club-specific data isolation using RLS (Row Level Security).
+
+### 4. Multiple Match IDs (Concurrent Matches)
+- Support multiple "active" matches simultaneously.
+- Enable different users (or even the same user) to track multiple games concurrently (e.g. at a tournament).
+- Use Socket.io rooms to isolate real-time traffic per `matchId`.
 
 ## Pros & Cons
 
@@ -50,3 +56,8 @@ Enable users to access their club data, match history, and real-time statistics 
 ## Advanced Workflow: Multi-Tenant Scouting
 - Elite clubs can "subscribe" to other clubs' public data.
 - Automatically aggregate league-wide stats for advanced scouting.
+
+## New Requirements (Added 2026-03-19)
+- **Concurrent Matches**: Refactor server state from a single `currentState` to a collection of active matches.
+- **Match Scoping**: Ensure WebSocket events are only sent to clients tracking that specific match.
+- **Secure Data Isolation**: Ensure that user-created matches are private by default and only shareable via explict permissions or "Public Ticker" mode.

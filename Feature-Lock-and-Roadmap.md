@@ -12,10 +12,15 @@ The following features are currently implemented and are critical to the operati
 - **Season Manager**: Grouping matches and statistics into seasons.
 - **Club Manager**: Managing club details, teams, and player rosters.
 - **Settings & Configuration**: App-wide configuration, including keyboard shortcuts.
-- **Tournament Formats & Brackets**: Scalable tools for Leagues, Knockouts, and Group Stages, featuring visual generation and PDF bracket exports.
+- **Tournament & Brackets**: Built-in support for double-elimination and group stages, featuring visual generation and PDF bracket exports.
+- **Cloud Sync & Multi-Device**: Real-time synchronization across devices via Supabase and private cloud database (RLS secured).
+- **Match IDs**: Support for multiple concurrent matches on a single server.
 - **Multi-language Support (Dutch/English)**: Full UI localization for the core Korfball demo-graphic (NL/BE), integrated throughout the application and automated tests.
 - **Global Navigation Framework**: Robust click-through traceability across all views, supported by a global 'Home' floater and persistent Settings/Shortcuts access. Verified 100% reachable.
 - **Customizable Home Dashboard Widgets**: Modular CSS grid-based dashboard allowing users to add, remove, and arrange widgets for core controls, active session monitoring, and quick-access view links. Features native Drag and Drop reordering, multi-size resizing (1x1 to 2x2), and adaptive content display. Full Light/Dark mode support and normalized localization. Persistent across sessions via local storage.
+- **Premium Landing Page**: A high-end, visually stunning public entry point featuring hero sections, recent match history discovery, and glassmorphic UI elements.
+- **Automated FTP Deployment**: Integrated node-based deployment system (`npm run deploy`) for rapid production shipping.
+- **Informational Static Pages**: Unified About, Privacy, Support, and API documentation for platform transparency and developer support.
 
 ### Live Tracking & Officiating
 - **Match Tracker**: Real-time input of goals, fouls, substitutions, and timeouts.
@@ -57,9 +62,10 @@ The following features are currently implemented and are critical to the operati
 - **Cross-Platform Build & Auto-Updater**: Automated release process for Windows, macOS, and Linux with integrated version checking and background updates.
 
 ### Quality Assurance & Testing
-- **Comprehensive Test Suite**: Over 110+ automated Vitest cases covering core utilities and components.
-- **Mocked Ecosystem**: Robust service mocking to allow high-fidelity UI testing without backend dependencies.
-- **Phase 13: Test Coverage Expansion (Finalized)**: Achieved >50% line coverage for both `App.tsx` (55.78%) and `MatchTracker.tsx` (54.56%). Secured keyboard shortcut stability and navigation traceability through robust Vitest suites.
+- **Comprehensive Test Suite**: Over 170+ automated Vitest cases covering core utilities, hooks, and UI components.
+- **Mocked Ecosystem**: Robust service mocking for Supabase, fetch, and SyncService to allow high-fidelity UI testing.
+- **Async Compliance**: 100% of tests are compliant with React 18 async rendering patterns (`async/await` and `findBy`), with zero `act()` warnings in the CI/CD pipeline.
+- **Phase 13: Test Coverage Expansion (Finalized)**: Achieved >50% line coverage for core components and utilities.
 
 ---
 
@@ -80,12 +86,7 @@ The following features have been drafted for future implementation, ordered by t
 ### High Impact, High Time to Implement (Future Big Features)
 These are game-changing features that require significant architectural work.
 
-1. **Cloud Sync / Multi-Device Database**
-   - **Description**: Transition from purely local-network real-time sync to a cloud-backed system (e.g., Supabase/Firebase) where multiple users can log in from anywhere to view or manage the same club data.
-   - **Drafted Research**: [Cloud Sync Integration](Cloud-Sync-Research.md)
-   - **Impact**: Very High (Enables remote analysts and persistent cross-device storage).
-   - **Time**: Very High (Requires backend infra and auth).
-
+1. [x] **Cloud Sync / Multi-Device Database**: Implement a hybrid model (Local SQLite + Cloud Supabase) for cross-session/cross-device persistence. (Completed 2026-03-19)
 2. **Automated Video Clipping (Highlight Generation)**
    - **Video Clipping & Broadcaster Integration**: Full-scale integration with OBS and vMix to automate highlight generation, scene changes, and broadcast graphics.
     - **Drafted Research**: [Video Clipping Integration](Video-Clipping-Integration.md)
