@@ -59,18 +59,38 @@ In Companion, click the **Emulator** (grid icon) to see and click virtual button
 
 ## Live Variables Reference
 
-Once connected, these variables are available in Companion to display on button labels:
+Once connected, these variables are available in Companion to display on button labels. The profile includes built-in triggers that automatically poll these every second (for scores/clocks) or every 10-60 seconds (for names/fouls).
 
 | Variable | Description |
 |---|---|
-| `scoreDisplay` | e.g. "3 – 2" |
-| `homeTeamName` | Home team name |
-| `awayTeamName` | Away team name |
-| `clockDisplay` | Game clock in MM:SS format |
-| `shotClockDisplay` | Shot clock in MM:SS format |
-| `period` | Current period number |
-| `isRunning` | Whether the game clock is running |
-| `scoreHome` | Home team score (number) |
+| `$(custom:ks_home)` | Home team score (Current) |
+| `$(custom:ks_away)` | Away team score (Current) |
+| `$(custom:ks_match)` | Game clock in MM:SS format |
+| `$(custom:ks_shotclock)` | Shot clock seconds remaining |
+| `$(custom:ks_period)` | Current period number |
+| `$(custom:ks_name_home)` | Home team name |
+| `$(custom:ks_name_away)` | Away team name |
+| `$(custom:ks_fouls_home)` | Home team total fouls |
+| `$(custom:ks_fouls_away)` | Away team total fouls |
+| `$(custom:ks_running)` | Clock running status (1 = Yes, 0 = No) |
+| `$(custom:ks_last_event)` | Summary of the most recent match event |
+
+---
+
+## Multi-Page Layout (v9)
+
+The export `korfstat-pro-v9.companionconfig` generates a 7-page configuration:
+
+1. **Main Control**: Score display, Start/Stop clock, and quick access to Goals/Fouls.
+2. **Monitoring**: High-visibility status indicators for clocks and timeouts.
+3. **Corrections**: Fine-grained clock adjustments (+/- 1m, +/- 1s) and Shot Clock overrides (25s, 14s).
+4. **Home Goals (Tagging)**: Dynamic page listing all Home players to log a goal.
+5. **Home Fouls (Tagging)**: Dynamic page listing all Home players to log a foul.
+6. **Away Goals (Tagging)**: Dynamic page listing all Away players to log a goal.
+7. **Away Fouls (Tagging)**: Dynamic page listing all Away players to log a foul.
+
+### Player Tagging Workflow
+When you press "Goal Home" on the Main Page, Companion jumps to **Page 4**. Clicking a player button there logs the goal via the API and automatically returns you to the **Main Page**.
 
 ---
 

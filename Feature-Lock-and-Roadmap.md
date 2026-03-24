@@ -12,6 +12,7 @@ The following features are currently implemented and are critical to the operati
 - **Season Manager**: Grouping matches and statistics into seasons.
 - **Club Manager**: Managing club details, teams, and player rosters.
 - **Settings & Configuration**: App-wide configuration, including keyboard shortcuts.
+- **Robust Auto-Save Engine**: Global persistence mechanism (10s interval) for settings and match setup drafts, ensuring no data loss on focus-loss or application restart. includes visual "Auto-saved" status indicators.
 - **Tournament & Brackets**: Built-in support for double-elimination and group stages, featuring visual generation and PDF bracket exports.
 - **Cloud Sync & Multi-Device**: Real-time synchronization across devices via Supabase and private cloud database (RLS secured).
 - **Match IDs**: Support for multiple concurrent matches on a single server.
@@ -21,6 +22,10 @@ The following features are currently implemented and are critical to the operati
 - **Premium Landing Page**: A high-end, visually stunning public entry point featuring hero sections, recent match history discovery, and glassmorphic UI elements.
 - **Automated FTP Deployment**: Integrated node-based deployment system (`npm run deploy`) for rapid production shipping.
 - **Informational Static Pages**: Unified About, Privacy, Support, and API documentation for platform transparency and developer support.
+- **Robust UUID Fallback Engine**: System-wide `generateUUID` utility ensuring 100% ID reliability even in insecure browser contexts (offline/local network IP access).
+- **Match Connection Gateway**: Mandatory full-screen connection flow prioritizing active match discovery and preventing fragmented dashboard states.
+- **Active Discovery Filtering**: Real-time backend management of the active matches list, automatically pruning finished games to maintain a clean connection UI.
+- **Match Setup Presets & Overrides**: Pre-defined templates for standard matches (Standard IKF, etc.) with the ability to natively override durations and rules before kickoff.
 
 ### Live Tracking & Officiating
 - **Match Tracker**: Real-time input of goals, fouls, substitutions, and timeouts.
@@ -30,6 +35,7 @@ The following features are currently implemented and are critical to the operati
 - **Undo/Redo System**: Robust system to undo the last recorded event in the Match Tracker.
 - **Enhanced Keyboard Shortcuts**: Advanced chorded and buffered input system with a real-time Shortcut Overlay HUD for high-speed match tracking.
 - **Voice-Spotting Implementation**: Integrated local speech-to-text allowing spotters to log goals, misses, and turnovers hands-free, featuring specialized Dutch/English keyword parsing.
+- **Physical Testing Module (Beep-Test)**: Professional 20m Beep-Test tracker with real-time level monitoring, audio "beeps", voice announcements, and team results management.
 
 ### Broadcasting & Display
 - **Live Stats View (Big Screen)**: Optimized for in-arena displays and spectators.
@@ -51,12 +57,12 @@ The following features are currently implemented and are critical to the operati
 - **Lineup Impact & +/- Analysis**: Automated tracking of 4-player combinations, featuring **2-Goal Zone Switching** and accurate +/- impact metrics.
 - **Overall Statistics**: Aggregated stats across multiple seasons and matches.
 - **Match History**: Log of past games with searchable events.
-- **Strategy Planner**: Interactive whiteboard for tactical planning.
+- **Strategy Planner (Interactive Tactical Playbook)**: Full-featured whiteboard for tactical planning, including saveable/animatable plays, frame-by-frame editing, and integrated Korfball field backgrounds. Center-post optimized for realistic drill planning.
 - **Export/Share Match Reports**: Export finished match statistics to PDF, Excel, and JSON formats for external analysis.
-- **Social Media Graphic Generator**: Rapid export tool to create 1080x1080 / 1080x1920 PNG graphics for sharing Final and Halftime scores online.
+- **Social Media Graphic Generator**: Rapid export tool to create 1080x1080 / 1080x1920 PNG graphics for sharing Final and Halftime scores online, featuring dynamic team logo branding.
 
 ### Integrations
-- **Bitfocus Companion Integration**: API and controls for Elgato Stream Decks and other hardware.
+- **Bitfocus Companion Integration**: Comprehensive multi-page (7-page) configuration export (v9) featuring **Zero-Config Slot-Based Tagging** (16 slots per team). Player names and IDs are dynamically synced via Companion variables, enabling match-persistent remote control without re-configuration.
 - **Wear OS Integration**: Companion watch app for referees and officials. Supports direct Wi-Fi connection (configurable IP/port on the watch), bidirectional sync in write mode, and enhanced haptic comm signals — distinct patterns for timeouts, substitutions, shot clock, and game clock buzzes.
 - **Live API Webhooks**: Push-to-Companion webhook system for real-time match state publishing.
 - **Cross-Platform Build & Auto-Updater**: Automated release process for Windows, macOS, and Linux with integrated version checking and background updates.
@@ -73,15 +79,11 @@ The following features are currently implemented and are critical to the operati
 
 The following features have been drafted for future implementation, ordered by their potential **impact** and estimated **time to implement**.
 
-### High Impact, Low/Medium Time to Implement (The "Quick Wins")
-- **Match Setup Presets**: Pre-defined templates for common local tournament settings.
-  - **Drafted Research**: [Match Setup Presets](Match-Setup-Presets-Research.md)
-- **Halftime/Post-Match Social Highlights**: Automated "Top Performer" cards for social media.
-  - **Drafted Research**: [Social Highlights](Social-Highlights-Research.md)
-- **Interactive Tactical Playbook**: Saveable and animatable plays within the Strategy Planner.
-  - **Drafted Research**: [Tactical Playbook](Tactical-Playbook-Research.md)
-- **Physical Testing Module**: Integrated timers for standard fitness tests (Beep-test, sprints).
-  - **Drafted Research**: [Physical Testing](Physical-Testing-Research.md)
+### High Impact, Low/Medium Time to Implement (The "Quick Wins" - Completed)
+- [x] **Match Setup Presets**
+- [x] **Halftime/Post-Match Social Highlights**
+- [x] **Interactive Tactical Playbook**
+- [x] **Physical Testing Module**
 
 ### High Impact, High Time to Implement (Future Big Features)
 These are game-changing features that require significant architectural work.
