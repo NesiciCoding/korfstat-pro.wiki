@@ -44,7 +44,8 @@ The following features are currently implemented and are critical to the operati
 - **Director Dashboard**: Control center for toggling stream graphics.
 - **Sponsor Management**: Rotating banner system for stream overlays and live stats.
 - **Sponsor Overlay & Graphic Rotation**: A management UI to upload sponsor banners that rotate on the Live Stats and Stream Overlay views, allowing clubs to monetize their matches.
-- **Public Live-Ticker Widget**: Embeddable real-time match scores and clock for external club websites, featuring automatic Web Socket updates.
+- **Public Live-Ticker Widget & API**: Embeddable real-time match scores and clock for external club websites, and a dedicated OBS/vMix Broadcast Ticker Customizer with Web Socket updates.
+- **Automated Video Clipping integration**: Built-in broadcast triggers to automate highlight generation and scene changes in OBS/vMix via WebSocket events.
 - **Match Day Program Generator (PDF)**: Automatically generate professional "Match Day Program" PDFs with rosters, season stats, and match previews for fans to print or download.
 - **Spectator "Goal of the Match" Voting**: Interactive fan engagement system allowing spectators to vote for their favorite goal via mobile, with live results displayed on stream and big screens.
 - **Match Templates / Quick-Start**: Ability to save and load "Favorite Matchups" with pre-filled rosters, themes, and stream settings to start a match in seconds.
@@ -56,6 +57,8 @@ The following features are currently implemented and are critical to the operati
 - **Interactive Shot Timeline / Replay**: A scrubbable timeline on the Statistics View to visualize momentum, game flow, and animate chronological match replays.
 - **Lineup Impact & +/- Analysis**: Automated tracking of 4-player combinations, featuring **2-Goal Zone Switching** and accurate +/- impact metrics.
 - **Overall Statistics**: Aggregated stats across multiple seasons and matches.
+- **Carry-Over Analytics**: Correlation engine that compares a player's average practice/drill score with their actual match performance (Practice vs Reality delta).
+- **Training Tracker**: Comprehensive session logging for athlete attendance, drill performance, and physical metrics.
 - **Match History**: Log of past games with searchable events.
 - **Strategy Planner (Interactive Tactical Playbook)**: Full-featured whiteboard for tactical planning, including saveable/animatable plays, frame-by-frame editing, and integrated Korfball field backgrounds. Center-post optimized for realistic drill planning.
 - **Export/Share Match Reports**: Export finished match statistics to PDF, Excel, and JSON formats for external analysis.
@@ -79,41 +82,23 @@ The following features are currently implemented and are critical to the operati
 
 The following features have been drafted for future implementation, ordered by their potential **impact** and estimated **time to implement**.
 
-### High Impact, Low/Medium Time to Implement (The "Quick Wins" - Completed)
-- [x] **Match Setup Presets**
-- [x] **Halftime/Post-Match Social Highlights**
-- [x] **Interactive Tactical Playbook**
-- [x] **Physical Testing Module**
 
 ### High Impact, High Time to Implement (Future Big Features)
 These are game-changing features that require significant architectural work.
 
-1. [x] **Cloud Sync / Multi-Device Database**: Implement a hybrid model (Local SQLite + Cloud Supabase) for cross-session/cross-device persistence. (Completed 2026-03-19)
-2. **Automated Video Clipping (Highlight Generation)**
-   - **Video Clipping & Broadcaster Integration**: Full-scale integration with OBS and vMix to automate highlight generation, scene changes, and broadcast graphics.
-    - **Drafted Research**: [Video Clipping Integration](Video-Clipping-Integration.md)
-    - **Impact**: Very High (Enables TV-quality automated production).
-    - **Time**: High (Requires multi-protocol support and robust event-triggering logic).
-
-3. **Advanced Player Profiles & Career Statistics**
+1. **Advanced Player Profiles & Career Statistics**
    - **Description**: A dedicated section to see cumulative statistics across seasons, line graphs of shooting percentages, and personal bests.
    - **Drafted Research**: [Player Profiles Integration](Player-Profiles-Research.md)
    - **Impact**: High (Engaging for players and deep analysis for coaches).
    - **Time**: High (Complex database queries and new UI charts).
 
-4. **Ref-Watch - Advanced Referee Analysis**
+2. **Ref-Watch - Advanced Referee Analysis**
    - **Description**: Dedicated module for refereeing performance (Accuracy, Heatmaps, Consistency).
    - **Drafted Research**: [Referee Analysis](Referee-Analysis-Research.md)
    - **Impact**: High (Critical for league-level officiating improvement).
    - **Time**: High (Requires complex data modeling and heatmapping).
 
-5. **Training Session & Drill Tracker**
-   - **Description**: Logging training attendance, drill percentages, and fitness tests for comprehensive athlete monitoring.
-   - **Drafted Research**: [Training & Drill Tracker](Training-Drill-Tracker-Research.md)
-   - **Impact**: High (Extends KorfStat Pro into training management).
-   - **Time**: High (Requires extensive database schema changes and UI).
-
-6. **Real-Time "Ghost" Team Simulation**
+3. **Real-Time "Ghost" Team Simulation**
    - **Description**: AI-driven "What-If" engine to simulate match outcomes based on current momentum and historic player performance.
    - **Drafted Research**: [Ghost Team Simulation](Ghost-Sim-Research.md)
    - **Impact**: Very High (Advanced coaching tool).
