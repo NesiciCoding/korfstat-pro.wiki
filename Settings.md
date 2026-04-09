@@ -54,12 +54,6 @@ Pre-fill the Home and Away team names that appear in the Match Setup screen by d
 
 ## Integrations
 
-### Google Gemini API Key
-Enter your API key from [Google AI Studio](https://makersuite.google.com/app/apikey) to unlock AI-powered features (Match Analysis, live commentary). Leave blank to skip.
-
-### AI Model
-Choose which Gemini model powers the AI features. See [Match Analysis](Match-Analysis) for a comparison of available models.
-
 ### Bitfocus Companion / Button-Box
 Click **"Configure →"** to open the [Companion Integration](Companion-Integration) setup panel. This lets you connect KorfStat Pro to hardware button boxes and automation tools.
 

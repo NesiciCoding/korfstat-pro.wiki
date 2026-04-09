@@ -1,71 +1,53 @@
-# Research Notes: AI Scouting Report Generator
+# Scouting Report Generator — Implementation Notes
 
-Investigating the expansion of Gemini-powered analysis to provide "Smart Scout" opponent reports based on historical match data.
+> **Status: Implemented.** The Smart Scout feature is fully live. This page documents the design decisions and architecture.
+
+---
 
 ## Goal
-Automatically generate a comprehensive "Scouting Report" PDF that identifies an opponent's patterns, top threats, and tactical weaknesses.
 
-## 🤖 Current AI Capabilities
-KorfStat Pro already uses Gemini 2.0 Flash for:
-1. **Match Reports**: Post-match analysis of a single game.
-2. **Strategy Reports**: Historical comparison between two teams.
-3. **Live Commentary**: Real-time event descriptions.
+Automatically generate a comprehensive "Scouting Report" PDF that identifies an opponent's patterns, top threats, and tactical weaknesses — entirely on-device, with no external API dependency.
 
-## 🔍 The "Smart Scout" Concept
-Unlike the current strategy report, the **Smart Scout** focuses on a deep dive into a *single opponent team* by analyzing their last N matches (regardless of who they played).
+---
 
-### Data Inputs for the AI
-- **Shooting Heatmaps**: Where do they shoot from? (Near/Medium/Far/Penalty).
-- **Player Efficiency**: Who are their high-volume scorers?
-- **Foul Patterns**: Do they concede many penalties? Do they have "clumsy" defenders?
-- **Momentum Analysis**: Do they start strong? Do they struggle in the second half?
+## Architecture
 
-## 🛠️ Technical Implementation
+All analysis is calculated in two services:
 
-### Phase 1: Data Aggregation
-We need a service to collect and summarize the last 3-5 matches for a specific team:
-1. Fetch all matches where `Team X` participated.
-2. Aggregate player-level stats (Total Goals, Shooting %, Fouls).
-3. Aggregate team-level patterns (Goal distribution per half).
-4. Summarize shot locations into a textual representation for the AI (e.g., "70% of goals from Near Post").
+### `scoutingService.ts` — Data Aggregation
+Queries the last 5 matches for a given team and produces a `TeamScoutData` object containing:
+- Average goals per game.
+- Shooting efficiency broken down by zone (Near, Medium, Far, Penalty, Free Throw, Running-In).
+- Rebound and foul averages.
+- Momentum profile (first-half vs second-half goal split).
+- Top players ranked by VAL score: `(Goals × 5) + (Rebounds × 2) − (Misses × 1) − (Turnovers × 3) − (Fouls × 2)`.
 
-### Phase 2: Enhanced Prompt Engineering
-The prompt for the AI Scouting Report should be more structured than the current strategy prompt:
-```text
-Analyze the following data for [Team Name] across their last 5 matches.
-[Summary Data]
+### `insightService.ts` — Report Generation
+Converts the `TeamScoutData` into a structured 5-section Markdown report using threshold-based classification:
 
-Provide a report containing:
-1. EXECUTIVE SUMMARY: One paragraph on their style of play.
-2. PERSONNEL ALERT: Top 3 players to mark closely.
-3. SHOT MAP ANALYSIS: Their favorite scoring zones.
-4. TACTICAL VULNERABILITY: How to exploit their weaknesses.
-5. PREDICTED SCORE: Based on their current form.
-```
+| Section | Logic |
+|---------|-------|
+| **Executive Summary** | Classifies scoring volume (high/mid/low), efficiency (clinical/average/poor), momentum profile, and foul discipline |
+| **Personnel Alert** | Top 3 players with threat level derived from efficiency thresholds (≥30% = highly dangerous, ≥20% = active scorer) |
+| **Shot Map Insights** | Zones sorted by efficiency; danger flags at ≥25%, advice for the weakest opponent zone |
+| **Defensive Gaps** | Flags: high foul rate (>5/game), low rebound rate (<3/game), first-half slow start, second-half drop-off |
+| **Tactical Verdict** | 3–4 actionable bullets drawn from the above findings |
 
-### Phase 3: Export Capabilities
-The Scouting Report should be exportable as a professional PDF, potentially including:
-- AI-generated text.
-- Visual charts (Shooting distribution).
-- Roster list with "Scout Notes".
+---
 
-## 🚀 Comparison of Approaches
+## Export
 
-| Feature | Current Strategy Report | AI Scouting Report |
-|---------|-------------------------|--------------------|
-| **Scope** | Head-to-Head (Team A vs B) | Opponent Focus (Team B only) |
-| **Data Source** | Direct Encounters | Last N Games (Any opponent) |
-| **Visuals** | None (Text only) | Integrated Charts & Heatmap Summaries |
-| **Output** | UI Display | PDF Export |
+The generated Markdown is exportable as a professional PDF via `reportGenerator.ts` using `jspdf`.
 
-## 🚀 Implementation Roadmap
+---
 
-### Phase 1: Scouting Service
-- Create `services/scoutingService.ts` to query indexing and normalization of multi-match data.
+## Comparison: Original Concept vs Implemented
 
-### Phase 2: Scout UI
-- Add a "Scout Opponent" button in the `Club Manager` or `Match Setup`.
-- Create a dedicated "Scouting Dashboard" to view the generated AI content.
-
-### Phase 3: PDF Generation
-- Integrate with `jspdf` or similar to generate the final report for coaching staff.
+| Aspect | Original Concept | Implemented |
+|--------|-----------------|-------------|
+| **Generation method** | Google Gemini LLM prompt | Rule-based thresholds + templates |
+| **Speed** | 2–5 seconds (API round-trip) | Instant (in-process) |
+| **API key required** | Yes | No |
+| **Report sections** | 5 (same structure) | 5 |
+| **PDF export** | Planned | Done |
+| **Offline support** | No | Yes |

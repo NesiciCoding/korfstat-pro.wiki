@@ -42,33 +42,11 @@ This downloads all the libraries and tools that KorfStat Pro needs. It may take 
 
 ---
 
-## Step 3: (Optional) Set Up AI Features
-
-KorfStat Pro has powerful AI features, such as live commentary and tactical match analysis. These require a **Google Gemini API key**.
-
-> **Good news:** The app works perfectly without an API key. All timing, scoring, statistics, and streaming features are fully available. AI features are a bonus!
-
-If you want to enable AI features:
-
-1. Copy the example configuration file:
-   ```bash
-   cp .env.example .env
-   ```
-   *(On Windows, you can also just duplicate the `.env.example` file and rename the copy to `.env`)*
-
-2. Get a free API key from [Google AI Studio](https://makersuite.google.com/app/apikey).
-
-3. Open the `.env` file in any text editor (like Notepad) and change this line:
-   ```
-   VITE_GEMINI_API_KEY=your_api_key_here
-   ```
-   Replace `your_api_key_here` with the actual key you received from Google.
-
----
-
-## Step 4: Launch the App
+## Step 3: Launch the App
 
 See the [Launching the Application](Launching-the-Application) page to start using KorfStat Pro.
+
+> **No API keys required.** All analysis features (match reports, scouting reports, live commentary, player bios) run entirely on-device using rule-based calculations.
 
 ---
 

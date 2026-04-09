@@ -87,6 +87,11 @@ Toggle whether the shot clock appears on the stream overlay or not.
 
 ---
 
-## AI Commentary Feed
+## Commentary Feed
 
-The Director Dashboard includes a live **AI Commentary Feed** (if a Gemini API key is configured in [Settings](Settings)). This shows automatically generated commentary lines based on recent events — useful for inspiration or for texting to commentators during the broadcast.
+The Director Dashboard includes a live **Commentary Feed** that generates short commentary lines based on recent match events. Lines are generated instantly on-device from event templates — no internet connection or API key required.
+
+- **AUTO mode** — automatically generates a commentary line whenever a goal is recorded.
+- **Insight button** — manually trigger a commentary line at any point.
+
+Commentary lines vary based on event type (goal, miss, foul, rebound), shot type (near post, long range, penalty, etc.), and current scoreline — giving useful and contextually relevant output for commentators and broadcasters.

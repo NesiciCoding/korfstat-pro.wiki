@@ -21,9 +21,10 @@ A "Ghost" team is a statistical model of a team's current performance state. It 
     - Probability of that shot being a GOAL (based on heatmap and defender pressure).
     - Probability of REBOUND/TURNOVER.
 
-### 2. Gemini AI Integration (Contextual Awareness)
-- Feed Gemini the "story" of the match (e.g., "Team A is on a 3-0 run, Team B's star player just fouled out").
-- Ask Gemini to adjust the statistical "weights" of the simulation based on psychological momentum or tactical shifts.
+### 2. Momentum Weighting (Statistical)
+- Detect scoring runs (3+ consecutive goals) and apply a short-term probability boost to the running team's shot conversion rate.
+- Apply fatigue decay to shooting probability after 35+ minutes of match time.
+- These weights are derived entirely from the recorded event data — no external model required.
 
 ### 3. Visualizations
 - **Win Probability Graph**: Oscillating line chart throughout the match.

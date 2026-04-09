@@ -52,8 +52,8 @@ The following features are currently implemented and are critical to the operati
 
 ### Analysis & Statistics
 - **Statistics View**: Detailed breakdown of match statistics, including **Interactive Court Heatmaps** (Precise vs. Heatmap vs. Zone Efficiency).
-- **Match Analysis (AI)**: Automated insights and match narratives using Google Gemini.
-- **AI Scouting Report Generator**: Link Gemini to opponent match history to generate a structured "Smart Scout" PDF report with tactical personnel alerts.
+- **Match Analysis**: Automated insights and match narratives generated entirely on-device using rule-based calculations (no external API required).
+- **Scouting Report Generator (Smart Scout)**: Aggregates opponent match history to generate a structured PDF report with tactical personnel alerts, shot map insights, and defensive gap analysis — fully calculated on-machine.
 - **Interactive Shot Timeline / Replay**: A scrubbable timeline on the Statistics View to visualize momentum, game flow, and animate chronological match replays.
 - **Lineup Impact & +/- Analysis**: Automated tracking of 4-player combinations, featuring **2-Goal Zone Switching** and accurate +/- impact metrics.
 - **Overall Statistics**: Aggregated stats across multiple seasons and matches.
@@ -99,7 +99,7 @@ These are game-changing features that require significant architectural work.
    - **Time**: High (Requires complex data modeling and heatmapping).
 
 3. **Real-Time "Ghost" Team Simulation**
-   - **Description**: AI-driven "What-If" engine to simulate match outcomes based on current momentum and historic player performance.
+   - **Description**: Monte Carlo simulation engine to predict match outcomes based on current momentum, historic shooting percentages, and player performance. Runs in a background Web Worker for real-time win probability updates.
    - **Drafted Research**: [Ghost Team Simulation](Ghost-Sim-Research.md)
-   - **Impact**: Very High (Advanced coaching tool).
-   - **Time**: Very High (Advanced LLM and statistical modeling required).
+   - **Impact**: Very High (Advanced coaching and broadcasting tool).
+   - **Time**: Very High (Statistical probability modelling and Web Worker architecture required).
